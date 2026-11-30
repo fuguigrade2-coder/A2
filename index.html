@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>國小國語一上 字音字形互動學習網站（第 1 課～第 6 課）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece2f8;
+      --on-secondary-container: #3e2063;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fc;
+      --on-tertiary-container: #0c4a6e;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-focus: 0 0 0 3px rgb(194 32 127 / 0.28);
+      --grid-crosshair: rgb(220 200 224 / 0.75);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--subhead-size);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Interactive Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover { background: var(--surface-container); }
+
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-value em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Progress Track (Lollipop) */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill-pink {
+      background: var(--primary);
+    }
+
+    /* Filter & Search Control Bar */
+    .control-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .lesson-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lesson-pill:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .lesson-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .controls-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-select {
+      padding-right: var(--space-xl);
+    }
+    .pill-input:focus, .pill-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Segmented View Filter */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Confusable Character Group Card */
+    .study-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+      height: 100%;
+    }
+    .card-wrapper:nth-child(3n+2) .study-card { box-shadow: var(--shadow-sky); }
+    .card-wrapper:nth-child(3n+3) .study-card { box-shadow: var(--shadow-grape); }
+
+    .study-card.is-mastered {
+      background: var(--surface-container-low);
+      outline: 3px solid var(--positive);
+      outline-offset: -3px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .badge-lesson {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .badge-tag {
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .mastery-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .mastery-btn:hover { transform: var(--pop-scale); }
+    .mastery-btn.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Side-by-Side Character Tiles inside Confusable Card */
+    .char-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 399px) {
+      .char-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .char-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+
+    /* 田字格 practice frame */
+    .tianzi-box {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sky);
+    }
+    .tianzi-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-left: 1.5px dashed var(--grid-crosshair);
+      left: 50%;
+      width: 0;
+      pointer-events: none;
+    }
+    .tianzi-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-top: 1.5px dashed var(--grid-crosshair);
+      top: 50%;
+      height: 0;
+      pointer-events: none;
+    }
+    .big-char {
+      position: relative;
+      z-index: 1;
+      font-size: 2.75rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+
+    .zhuyin-pill {
+      display: inline-block;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: 2px var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .tip-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .word-chip {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .speak-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Polyphonic Character Cards */
+    .poly-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .poly-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .poly-reading-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .poly-zhuyin {
+      min-width: 68px;
+      text-align: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      transition: filter var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .poly-zhuyin.is-masked {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .poly-words {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .poly-meaning {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Panel */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .quiz-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .quiz-prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-option-btn {
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn:disabled { cursor: default; }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 700;
+    }
+    .quiz-feedback.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .quiz-feedback.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Mastery Overview Table */
+    .table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    .lesson-table th {
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .lesson-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .lesson-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .lesson-table td {
+      padding: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .lesson-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Empty State & Notice Banner */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .status-toast {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-bottom {
+        grid-template-columns: 1fr;
+      }
+      .quiz-setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-panel, .quiz-panel {
+        padding: var(--space-lg);
+      }
+      body { padding: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div class="hero-top-row">
+        <div>
+          <span class="hero-kicker">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            康軒版國小國語一上・第 1 課～第 6 課
+          </span>
+          <h1 class="display">國小國語一上 <em>字音字形</em> 互動學習樂園</h1>
+          <p class="hero-subtitle">
+            一起比較長得很像的「形近字」、認識有不同唸法的「多音字」與常用字詞，再用隨堂小測驗挑戰自己拿滿分！
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="#quiz-section" class="btn btn-primary" onclick="scrollToQuiz(event)">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            直接做隨堂測驗
+          </a>
+          <button type="button" id="reset-progress-btn" class="btn btn-quiet" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重置學習紀錄
+          </button>
+        </div>
+      </div>
+      <div id="speech-status" class="status-toast" aria-live="polite" style="display: none;"></div>
+    </header>
+
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" aria-label="學習進度統計">
+      <article class="kpi-card">
+        <span class="kpi-label">總學習進度（形近字＋多音字）</span>
+        <div class="kpi-value" id="kpi-mastered"><em>0</em> / 41 組</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar"></div>
+        </div>
+        <p class="kpi-caption" id="kpi-mastered-caption">點選卡片上的「標記已學會」來累積你的貼紙紀錄</p>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">隨堂測驗最佳成績</span>
+        <div class="kpi-value" id="kpi-best-score">尚未測驗</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill progress-fill-pink" id="kpi-score-bar"></div>
+        </div>
+        <p class="kpi-caption" id="kpi-quiz-caption">完成下方隨堂測驗後會自動記錄最高分</p>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">教材收錄總覽（一上第 1–6 課）</span>
+        <div class="kpi-value"><em>25</em> 組形近 · 16 個多音</div>
+        <p class="kpi-caption">完整收錄課本生字辨析、多音字讀音與 42 題隨堂測驗</p>
+      </article>
+    </section>
+
+    <!-- Lesson Filter & Search Controls -->
+    <section class="control-panel" aria-label="課程篩選與搜尋">
+      <div class="field-group">
+        <span class="field-label">選擇課次範圍</span>
+        <div class="filter-row" id="lesson-pills">
+          <button type="button" class="lesson-pill is-active" data-lesson="all" onclick="setLessonFilter('all')">全部課程 (1–6)</button>
+          <button type="button" class="lesson-pill" data-lesson="1" onclick="setLessonFilter('1')">第一課：拍拍手</button>
+          <button type="button" class="lesson-pill" data-lesson="2" onclick="setLessonFilter('2')">第二課：這是誰的</button>
+          <button type="button" class="lesson-pill" data-lesson="3" onclick="setLessonFilter('3')">第三課：秋千</button>
+          <button type="button" class="lesson-pill" data-lesson="4" onclick="setLessonFilter('4')">第四課：大個子，小個子</button>
+          <button type="button" class="lesson-pill" data-lesson="5" onclick="setLessonFilter('5')">第五課：比一比</button>
+          <button type="button" class="lesson-pill" data-lesson="6" onclick="setLessonFilter('6')">第六課：小路</button>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="field-group">
+          <label class="field-label" for="search-input">搜尋國字、注音或字詞（例如：拍、的、和、長頸鹿）</label>
+          <input type="search" id="search-input" class="pill-input" placeholder="輸入國字、注音或詞語關鍵字…" oninput="setSearchQuery(this.value)">
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">顯示單元</span>
+          <div class="segmented" role="group" aria-label="顯示單元切換">
+            <button type="button" class="seg-btn is-active" data-mode="all" onclick="setDisplayMode('all')">全部顯示</button>
+            <button type="button" class="seg-btn" data-mode="similar" onclick="setDisplayMode('similar')">只看形近字</button>
+            <button type="button" class="seg-btn" data-mode="poly" onclick="setDisplayMode('poly')">只看多音字</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section A: Confusable Characters (形近字辨析) -->
+    <section class="section-block" id="similar-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="columns-2" aria-hidden="true"></i>
+            形近字辨析（寫法比一比）
+          </h2>
+          <p class="section-desc">把長得很像的字放在田字格裡排排看，點選喇叭圖示可以聽國語發音與詞語！</p>
+        </div>
+        <span class="badge-tag" id="similar-count-badge">顯示 25 組</span>
+      </div>
+      <div class="card-grid" id="similar-grid"></div>
+    </section>
+
+    <!-- Section B: Polyphonic Characters (多音字與常用字詞) -->
+    <section class="section-block" id="poly-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="audio-lines" aria-hidden="true"></i>
+            多音字與常用字詞（唸法大不同）
+          </h2>
+          <p class="section-desc">同一個國字在不同詞語裡會變換讀音喔！試著先蓋住注音考考自己。</p>
+        </div>
+        <button type="button" id="mask-zhuyin-btn" class="btn btn-soft btn-sm" onclick="toggleMaskZhuyin()">
+          <i data-lucide="eye-off" aria-hidden="true"></i>
+          隱藏讀音自我考考看
+        </button>
+      </div>
+      <div class="card-grid" id="poly-grid"></div>
+    </section>
+
+    <!-- Section C: Interactive Quiz (隨堂小測驗) -->
+    <section class="quiz-panel" id="quiz-section" aria-label="隨堂小測驗">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="gamepad-2" aria-hidden="true"></i>
+            隨堂小測驗（邊玩邊複習）
+          </h2>
+          <p class="section-desc">挑選課次和題型，馬上出題挑戰！答錯的題目會在最後幫你整理好再練習一次。</p>
+        </div>
+      </div>
+
+      <div class="quiz-setup-grid">
+        <div class="field-group">
+          <label class="field-label" for="quiz-lesson-select">測驗課次範圍</label>
+          <select id="quiz-lesson-select" class="pill-select">
+            <option value="all">全部課程（第 1 課～第 6 課）</option>
+            <option value="1">第一課：拍拍手</option>
+            <option value="2">第二課：這是誰的</option>
+            <option value="3">第三課：秋千</option>
+            <option value="4">第四課：大個子，小個子</option>
+            <option value="5">第五課：比一比</option>
+            <option value="6">第六課：小路</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="quiz-type-select">測驗題型</label>
+          <select id="quiz-type-select" class="pill-select">
+            <option value="mixed">綜合出題（形近字＋多音字）</option>
+            <option value="similar">形近字選字填空</option>
+            <option value="poly">多音字選正確讀音</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="quiz-count-select">出題數量</label>
+          <select id="quiz-count-select" class="pill-select">
+            <option value="5">5 題（暖身練習）</option>
+            <option value="10" selected>10 題（標準隨堂考）</option>
+            <option value="15">15 題（滿分大挑戰）</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">
+          <i data-lucide="play" aria-hidden="true"></i>
+          開始出題
+        </button>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage" style="display: none;"></div>
+    </section>
+
+    <!-- Section D: Per-Lesson Mastery Overview Table -->
+    <section class="section-block" aria-label="各課學習總覽">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="list-checks" aria-hidden="true"></i>
+            第 1 課～第 6 課學習進度總覽
+          </h2>
+          <p class="section-desc">快速查看每一課的形近字組數、多音字數量與完成度，點選課名即可篩選該課內容。</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <table class="lesson-table">
+          <thead>
+            <tr>
+              <th>課次與課名</th>
+              <th>形近字組數</th>
+              <th>多音字個數</th>
+              <th>已完成進度</th>
+              <th>快速操作</th>
+            </tr>
+          </thead>
+          <tbody id="lesson-summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      資料來源：康軒版國小國語一年級上學期（第 1 課至第 6 課）字音字形整理表・注音依據中華民國教育部國語辭典規範編製
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const LESSONS = [
+      { id: 1, label: `第一課`, title: `拍拍手` },
+      { id: 2, label: `第二課`, title: `這是誰的` },
+      { id: 3, label: `第三課`, title: `秋千` },
+      { id: 4, label: `第四課`, title: `大個子，小個子` },
+      { id: 5, label: `第五課`, title: `比一比` },
+      { id: 6, label: `第六課`, title: `小路` }
+    ];
+
+    const SIMILAR_GROUPS = [
+      // 第一課：拍拍手
+      {
+        id: `s-1-1`, lesson: 1, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `拍`, zhuyin: `ㄆㄞ`, tip: `左邊「扌」手部，用手拍打`, words: [`拍手`, `拍打`] },
+          { char: `怕`, zhuyin: `ㄆㄚˋ`, tip: `左邊「忄」心部，心裡害怕`, words: [`害怕`, `可怕`] },
+          { char: `伯`, zhuyin: `ㄅㄛˊ`, tip: `左邊「亻」人部，稱呼長輩`, words: [`伯父`, `老伯`] }
+        ]
+      },
+      {
+        id: `s-1-2`, lesson: 1, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `手`, zhuyin: `ㄕㄡˇ`, tip: `第一筆向左撇，上面兩橫`, words: [`手套`, `手指`] },
+          { char: `毛`, zhuyin: `ㄇㄠˊ`, tip: `末筆向右豎彎鉤`, words: [`毛筆`, `毛巾`] }
+        ]
+      },
+      {
+        id: `s-1-3`, lesson: 1, groupName: `形近字第 3 組`,
+        chars: [
+          { char: `左`, zhuyin: `ㄗㄨㄛˇ`, tip: `左下裡面是「工」字`, words: [`左邊`, `左右`] },
+          { char: `在`, zhuyin: `ㄗㄞˋ`, tip: `左邊多一豎，裡面是「土」`, words: [`現在`, `不在`] }
+        ]
+      },
+      {
+        id: `s-1-4`, lesson: 1, groupName: `形近字第 4 組`,
+        chars: [
+          { char: `右`, zhuyin: `ㄧㄡˋ`, tip: `上面一撇出頭，下面是「口」`, words: [`右手`, `右方`] },
+          { char: `石`, zhuyin: `ㄕˊ`, tip: `上面一橫不出頭，下面是「口」`, words: [`寶石`, `石頭`] }
+        ]
+      },
+
+      // 第二課：這是誰的
+      {
+        id: `s-2-1`, lesson: 2, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `是`, zhuyin: `ㄕˋ`, tip: `「日」字頭，下面是「疋」`, words: [`不是`, `就是`] },
+          { char: `最`, zhuyin: `ㄗㄨㄟˋ`, tip: `「日」字頭，下面是「取」`, words: [`最好`, `最近`] }
+        ]
+      },
+      {
+        id: `s-2-2`, lesson: 2, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `我`, zhuyin: `ㄨㄛˇ`, tip: `左邊是撇和豎鉤加提，無手部`, words: [`你我`, `我們`] },
+          { char: `找`, zhuyin: `ㄓㄠˇ`, tip: `左邊是「扌」手部，用手尋找`, words: [`尋找`, `找到`] }
+        ]
+      },
+
+      // 第三課：秋千
+      {
+        id: `s-3-1`, lesson: 3, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `千`, zhuyin: `ㄑㄧㄢ`, tip: `最上面是一斜撇`, words: [`秋千`, `千萬`] },
+          { char: `干`, zhuyin: `ㄍㄢ`, tip: `最上面是一平橫`, words: [`干涉`, `相干`] }
+        ]
+      },
+      {
+        id: `s-3-2`, lesson: 3, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `陪`, zhuyin: `ㄆㄟˊ`, tip: `左邊「阝」耳部，陪在身旁`, words: [`陪伴`, `陪同`] },
+          { char: `倍`, zhuyin: `ㄅㄟˋ`, tip: `左邊「亻」人部，數量加倍`, words: [`倍數`, `加倍`] }
+        ]
+      },
+      {
+        id: `s-3-3`, lesson: 3, groupName: `形近字第 3 組`,
+        chars: [
+          { char: `太`, zhuyin: `ㄊㄞˋ`, tip: `「大」字下面多一點`, words: [`太陽`, `太空`] },
+          { char: `大`, zhuyin: `ㄉㄚˋ`, tip: `一橫一撇一捺，沒有點`, words: [`大小`, `大門`] },
+          { char: `犬`, zhuyin: `ㄑㄩㄢˇ`, tip: `「大」字右上方多一點`, words: [`獵犬`, `狼犬`] }
+        ]
+      },
+      {
+        id: `s-3-4`, lesson: 3, groupName: `形近字第 4 組`,
+        chars: [
+          { char: `海`, zhuyin: `ㄏㄞˇ`, tip: `左邊「氵」水部，大海有水`, words: [`大海`, `海洋`] },
+          { char: `每`, zhuyin: `ㄇㄟˇ`, tip: `沒有水部，表示每一個`, words: [`每天`, `每次`] }
+        ]
+      },
+      {
+        id: `s-3-5`, lesson: 3, groupName: `形近字第 5 組`,
+        chars: [
+          { char: `們`, zhuyin: `˙ㄇㄣ`, tip: `左邊「亻」人部，指許多人`, words: [`我們`, `他們`] },
+          { char: `門`, zhuyin: `ㄇㄣˊ`, tip: `沒有人部，指家裡的大門`, words: [`門牙`, `門市`] }
+        ]
+      },
+
+      // 第四課：大個子，小個子
+      {
+        id: `s-4-1`, lesson: 4, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `子`, zhuyin: `ㄗˇ`, tip: `中間多一橫`, words: [`個子`, `孩子`] },
+          { char: `了`, zhuyin: `˙ㄌㄜ`, tip: `只有兩筆，中間沒有橫`, words: [`好了`, `到了`] }
+        ]
+      },
+      {
+        id: `s-4-2`, lesson: 4, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `小`, zhuyin: `ㄒㄧㄠˇ`, tip: `中間一豎鉤，左右各一點`, words: [`小孩`, `細小`] },
+          { char: `少`, zhuyin: `ㄕㄠˇ`, tip: `右下方多了一長撇`, words: [`少許`, `少數`] }
+        ]
+      },
+      {
+        id: `s-4-3`, lesson: 4, groupName: `形近字第 3 組`,
+        chars: [
+          { char: `課`, zhuyin: `ㄎㄜˋ`, tip: `左邊「言」部，讀書上課`, words: [`上課`, `課本`] },
+          { char: `棵`, zhuyin: `ㄎㄜ`, tip: `左邊「木」部，計算樹木`, words: [`一棵樹`] }
+        ]
+      },
+      {
+        id: `s-4-4`, lesson: 4, groupName: `形近字第 4 組`,
+        chars: [
+          { char: `兩`, zhuyin: `ㄌㄧㄤˇ`, tip: `框裡有兩個「人」`, words: [`兩個`, `兩邊`] },
+          { char: `雨`, zhuyin: `ㄩˇ`, tip: `框裡有四點，像下雨滴`, words: [`下雨`, `風雨`] }
+        ]
+      },
+      {
+        id: `s-4-5`, lesson: 4, groupName: `形近字第 5 組`,
+        chars: [
+          { char: `人`, zhuyin: `ㄖㄣˊ`, tip: `撇高捺低，頂端撇連捺`, words: [`人類`, `人數`] },
+          { char: `入`, zhuyin: `ㄖㄨˋ`, tip: `捺高撇低，頂端向右出頭`, words: [`進入`, `入學`] }
+        ]
+      },
+      {
+        id: `s-4-6`, lesson: 4, groupName: `形近字第 6 組`,
+        chars: [
+          { char: `拉`, zhuyin: `ㄌㄚ`, tip: `左邊「扌」手部，用手拉`, words: [`拉手`, `拉車`] },
+          { char: `位`, zhuyin: `ㄨㄟˋ`, tip: `左邊「亻」人部，站的位置`, words: [`位子`, `方位`] }
+        ]
+      },
+      {
+        id: `s-4-7`, lesson: 4, groupName: `形近字第 7 組`,
+        chars: [
+          { char: `找`, zhuyin: `ㄓㄠˇ`, tip: `左邊「扌」手部，伸手尋找`, words: [`找到`, `尋找`] },
+          { char: `我`, zhuyin: `ㄨㄛˇ`, tip: `左邊沒有提手旁`, words: [`我們`, `你我`] }
+        ]
+      },
+
+      // 第五課：比一比
+      {
+        id: `s-5-1`, lesson: 5, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `比`, zhuyin: `ㄅㄧˇ`, tip: `左邊橫折，右邊撇豎彎鉤`, words: [`比賽`, `對比`] },
+          { char: `北`, zhuyin: `ㄅㄟˇ`, tip: `左邊兩橫一豎提，背對背`, words: [`北方`, `北部`] }
+        ]
+      },
+      {
+        id: `s-5-2`, lesson: 5, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `門`, zhuyin: `ㄇㄣˊ`, tip: `單獨「門」字，沒有人部`, words: [`房門`, `門牙`] },
+          { char: `們`, zhuyin: `˙ㄇㄣ`, tip: `左邊「亻」人部，表複數`, words: [`我們`, `你們`] }
+        ]
+      },
+      {
+        id: `s-5-3`, lesson: 5, groupName: `形近字第 3 組`,
+        chars: [
+          { char: `同`, zhuyin: `ㄊㄨㄥˊ`, tip: `外框下方開口，裡面一橫一口`, words: [`同學`, `相同`] },
+          { char: `回`, zhuyin: `ㄏㄨㄟˊ`, tip: `大「口」包小「口」，四面封住`, words: [`回家`, `回憶`] }
+        ]
+      },
+      {
+        id: `s-5-4`, lesson: 5, groupName: `形近字第 4 組`,
+        chars: [
+          { char: `王`, zhuyin: `ㄨㄤˊ`, tip: `三橫一豎，最上面沒有點`, words: [`國王`, `王宮`] },
+          { char: `主`, zhuyin: `ㄓㄨˇ`, tip: `「王」字頭頂多一點`, words: [`車主`, `主要`] }
+        ]
+      },
+
+      // 第六課：小路
+      {
+        id: `s-6-1`, lesson: 6, groupName: `形近字第 1 組`,
+        chars: [
+          { char: `白`, zhuyin: `ㄅㄞˊ`, tip: `上方一撇，「日」字中間一橫`, words: [`白花`, `白雲`] },
+          { char: `日`, zhuyin: `ㄖˋ`, tip: `上方沒有撇，中間一橫`, words: [`日期`, `節日`] },
+          { char: `自`, zhuyin: `ㄗˋ`, tip: `上方一撇，裡面有兩橫`, words: [`自己`, `自然`] }
+        ]
+      },
+      {
+        id: `s-6-2`, lesson: 6, groupName: `形近字第 2 組`,
+        chars: [
+          { char: `在`, zhuyin: `ㄗㄞˋ`, tip: `裡面是「土」字，左邊多一豎`, words: [`現在`, `不在`] },
+          { char: `左`, zhuyin: `ㄗㄨㄛˇ`, tip: `左下裡面是「工」字`, words: [`左邊`, `左右`] },
+          { char: `右`, zhuyin: `ㄧㄡˋ`, tip: `下面是「口」字`, words: [`右邊`, `右手`] }
+        ]
+      },
+      {
+        id: `s-6-3`, lesson: 6, groupName: `形近字第 3 組`,
+        chars: [
+          { char: `說`, zhuyin: `ㄕㄨㄛ`, tip: `「言」旁加上「兌」`, words: [`說話`, `說明`] },
+          { char: `話`, zhuyin: `ㄏㄨㄚˋ`, tip: `「言」旁加上「舌」`, words: [`電話`, `好話`] }
+        ]
+      }
+    ];
+
+    const POLY_GROUPS = [
+      // 第二課：這是誰的
+      {
+        id: `p-2-1`, lesson: 2, char: `的`,
+        readings: [
+          { zhuyin: `˙ㄉㄜ`, meaning: `助詞，表示所屬或形容`, words: [`我的`, `可愛的`] },
+          { zhuyin: `ㄉㄧˊ`, meaning: `真實、確實`, words: [`的確`] },
+          { zhuyin: `ㄉㄧˋ`, meaning: `箭靶中心、目標`, words: [`目的`, `標的`] }
+        ]
+      },
+      {
+        id: `p-2-2`, lesson: 2, char: `分`,
+        readings: [
+          { zhuyin: `ㄈㄣ`, meaning: `分開、分配`, words: [`平分`, `區分`] },
+          { zhuyin: `ㄈㄣˋ`, meaning: `名位、整體中的一部`, words: [`身分`, `部分`] }
+        ]
+      },
+      {
+        id: `p-2-3`, lesson: 2, char: `好`,
+        readings: [
+          { zhuyin: `ㄏㄠˇ`, meaning: `佳、友善、很`, words: [`好朋友`, `美好`] },
+          { zhuyin: `ㄏㄠˋ`, meaning: `喜愛、傾向`, words: [`好奇`, `好勝`] }
+        ]
+      },
+      {
+        id: `p-2-4`, lesson: 2, char: `了`,
+        readings: [
+          { zhuyin: `˙ㄌㄜ`, meaning: `助詞，表示完成或變化`, words: [`好了`, `到了`] },
+          { zhuyin: `ㄌㄧㄠˇ`, meaning: `明白、結束`, words: [`了解`, `不了`] }
+        ]
+      },
+      {
+        id: `p-2-5`, lesson: 2, char: `個`,
+        readings: [
+          { zhuyin: `˙ㄍㄜ`, meaning: `量詞，用於一般人或物`, words: [`一個`, `這個`] },
+          { zhuyin: `ㄍㄜˋ`, meaning: `單獨的、身材高矮`, words: [`個人`, `個子`] },
+          { zhuyin: `ㄍㄜˇ`, meaning: `口語稱自己`, words: [`自個兒`] }
+        ]
+      },
+
+      // 第三課：秋千
+      {
+        id: `p-3-1`, lesson: 3, char: `和`,
+        readings: [
+          { zhuyin: `ㄏㄢˋ`, meaning: `連詞，表示「與、跟」`, words: [`我和你`] },
+          { zhuyin: `ㄏㄜˊ`, meaning: `平順、融洽`, words: [`和平`, `和氣`] },
+          { zhuyin: `ㄏㄜˋ`, meaning: `跟著唱或響應`, words: [`應和`, `附和`] },
+          { zhuyin: `ㄏㄨㄛˊ`, meaning: `加水揉合粉類`, words: [`和麵`] },
+          { zhuyin: `˙ㄏㄨㄛ`, meaning: `混合、溫暖`, words: [`暖和`, `攪和`] }
+        ]
+      },
+      {
+        id: `p-3-2`, lesson: 3, char: `大`,
+        readings: [
+          { zhuyin: `ㄉㄚˋ`, meaning: `面積或範圍廣`, words: [`大家`, `大地`] },
+          { zhuyin: `ㄉㄞˋ`, meaning: `稱呼醫生`, words: [`大夫`] }
+        ]
+      },
+      {
+        id: `p-3-3`, lesson: 3, char: `們`,
+        readings: [
+          { zhuyin: `˙ㄇㄣ`, meaning: `人稱代詞後表多數`, words: [`我們`, `你們`] },
+          { zhuyin: `ㄇㄣˊ`, meaning: `東北邊界河川名`, words: [`圖們江`] }
+        ]
+      },
+
+      // 第四課：大個子，小個子
+      {
+        id: `p-4-1`, lesson: 4, char: `子`,
+        readings: [
+          { zhuyin: `˙ㄗ`, meaning: `名詞詞尾`, words: [`桌子`, `拍子`] },
+          { zhuyin: `ㄗˇ`, meaning: `兒女、親屬`, words: [`父子`, `親子`] }
+        ]
+      },
+      {
+        id: `p-4-2`, lesson: 4, char: `看`,
+        readings: [
+          { zhuyin: `ㄎㄢˋ`, meaning: `瞧見、觀察`, words: [`看見`, `看出`] },
+          { zhuyin: `ㄎㄢ`, meaning: `守護、照料`, words: [`看門`, `看家`] }
+        ]
+      },
+
+      // 第五課：比一比
+      {
+        id: `p-5-1`, lesson: 5, char: `比`,
+        readings: [
+          { zhuyin: `ㄅㄧˇ`, meaning: `較量、譬喻`, words: [`比較`, `比如`] },
+          { zhuyin: `ㄅㄧˋ`, meaning: `緊靠、到處都是`, words: [`比肩`, `比比皆是`] }
+        ]
+      },
+      {
+        id: `p-5-2`, lesson: 5, char: `什`,
+        readings: [
+          { zhuyin: `ㄕㄣˊ`, meaning: `疑問詞，表何種事物`, words: [`什麼`, `沒什麼`] },
+          { zhuyin: `ㄕˊ`, meaning: `多樣混合、日常用品`, words: [`什錦`, `什物`] }
+        ]
+      },
+
+      // 第六課：小路
+      {
+        id: `p-6-1`, lesson: 6, char: `長`,
+        readings: [
+          { zhuyin: `ㄔㄤˊ`, meaning: `兩端距離大、長度`, words: [`長頸鹿`, `長短`] },
+          { zhuyin: `ㄓㄤˇ`, meaning: `發育、年紀增長`, words: [`長大`, `生長`] }
+        ]
+      },
+      {
+        id: `p-6-2`, lesson: 6, char: `說`,
+        readings: [
+          { zhuyin: `ㄕㄨㄛ`, meaning: `陳述、講解`, words: [`說謊`, `說法`] },
+          { zhuyin: `ㄕㄨㄟˋ`, meaning: `用話語勸人聽從（說服又讀 ㄕㄨㄛ）`, words: [`說服`, `遊說`] }
+        ]
+      },
+      {
+        id: `p-6-3`, lesson: 6, char: `從`,
+        readings: [
+          { zhuyin: `ㄘㄨㄥˊ`, meaning: `由、自從`, words: [`從來`, `從前`] },
+          { zhuyin: `ㄗㄨㄥˋ`, meaning: `跟隨的人`, words: [`僕從`, `侍從`] },
+          { zhuyin: `ㄘㄨㄥ`, meaning: `不慌不忙（又讀 ㄘㄨㄥˊ）`, words: [`從容`] }
+        ]
+      },
+      {
+        id: `p-6-4`, lesson: 6, char: `頭`,
+        readings: [
+          { zhuyin: `˙ㄊㄡ`, meaning: `名詞詞尾`, words: [`舌頭`, `斧頭`] },
+          { zhuyin: `ㄊㄡˊ`, meaning: `頂端、擺動頭部`, words: [`車頭`, `點頭`] }
+        ]
+      }
+    ];
+
+    // 題庫：涵蓋第 1–6 課所有形近字與多音字
+    const QUESTION_BANK = [
+      // 第一課 形近字
+      { id: `q-1`, lesson: 1, type: `similar`, prompt: `「大家一起（　）手唱兒歌！」括號裡應該填哪一個字？`, options: [`拍`, `怕`, `伯`], answer: `拍`, explain: `「拍手」要用手拍，所以是手部的「拍」（ㄆㄞ）。` },
+      { id: `q-2`, lesson: 1, type: `similar`, prompt: `「打雷好可（　），弟弟緊緊抱住媽媽。」應該填哪一個字？`, options: [`怕`, `拍`, `伯`], answer: `怕`, explain: `「可怕」是心裡的感覺，所以是豎心旁的「怕」（ㄆㄚˋ）。` },
+      { id: `q-3`, lesson: 1, type: `similar`, prompt: `「這位老（　）父每天都在公園散步。」應該填哪一個字？`, options: [`伯`, `拍`, `怕`], answer: `伯`, explain: `「伯父」是指長輩，所以是人部的「伯」（ㄅㄛˊ）。` },
+      { id: `q-4`, lesson: 1, type: `similar`, prompt: `「冬天到了，戴上（　）套好溫暖。」應該填哪一個字？`, options: [`手`, `毛`], answer: `手`, explain: `「手套」戴在手上，注意「手」第一筆向左撇、「毛」末筆向右彎鉤。` },
+      { id: `q-5`, lesson: 1, type: `similar`, prompt: `「爸爸送給哥哥一枝新（　）筆寫書法。」應該填哪一個字？`, options: [`毛`, `手`], answer: `毛`, explain: `「毛筆」是用獸毛做的筆，所以是「毛」（ㄇㄠˊ）。` },
+      { id: `q-6`, lesson: 1, type: `similar`, prompt: `「請往（　）邊轉彎就會看到教室。」應該填哪一個字？`, options: [`左`, `在`, `右`], answer: `左`, explain: `「左邊」的「左」裡面是「工」字；「在」裡面是「土」字。` },
+      { id: `q-7`, lesson: 1, type: `similar`, prompt: `「媽媽現（　）正在廚房煮晚餐。」應該填哪一個字？`, options: [`在`, `左`, `右`], answer: `在`, explain: `「現在」的「在」左邊多一豎，裡面是「土」字。` },
+      { id: `q-8`, lesson: 1, type: `similar`, prompt: `「溪邊有一顆圓圓的（　）頭。」應該填哪一個字？`, options: [`石`, `右`], answer: `石`, explain: `「石頭」的「石」上方一橫不出頭；「右」上方一撇要出頭。` },
+
+      // 第二課 形近字 & 多音字
+      { id: `q-9`, lesson: 2, type: `similar`, prompt: `「（　）好先寫完功課再出去玩。」應該填哪一個字？`, options: [`最`, `是`], answer: `最`, explain: `「最好」是「日」字頭下面配「取」，讀ㄗㄨㄟˋ。` },
+      { id: `q-10`, lesson: 2, type: `similar`, prompt: `「我們一起幫忙（　）到不見的橡皮擦。」應該填哪一個字？`, options: [`找`, `我`], answer: `找`, explain: `「找到」需要動手找，左邊是「扌」提手旁的「找」。` },
+      { id: `q-11`, lesson: 2, type: `poly`, prompt: `詞語「的確」裡的「的」，正確讀音是哪一個？`, options: [`ㄉㄧˊ`, `˙ㄉㄜ`, `ㄉㄧˋ`], answer: `ㄉㄧˊ`, explain: `「的確」表示確實如此，「的」讀 ㄉㄧˊ；「目的」讀 ㄉㄧˋ；「我的」讀 ˙ㄉㄜ。` },
+      { id: `q-12`, lesson: 2, type: `poly`, prompt: `詞語「目的」裡的「的」，正確讀音是哪一個？`, options: [`ㄉㄧˋ`, `˙ㄉㄜ`, `ㄉㄧˊ`], answer: `ㄉㄧˋ`, explain: `「目的」、「標的」表示目標，「的」讀 ㄉㄧˋ。` },
+      { id: `q-13`, lesson: 2, type: `poly`, prompt: `詞語「身分」與「部分」裡的「分」，正確讀音是哪一個？`, options: [`ㄈㄣˋ`, `ㄈㄣ`], answer: `ㄈㄣˋ`, explain: `「身分」、「部分」的「分」讀四聲 ㄈㄣˋ；「平分」、「區分」讀 ㄈㄣ。` },
+      { id: `q-14`, lesson: 2, type: `poly`, prompt: `詞語「好奇」裡的「好」，正確讀音是哪一個？`, options: [`ㄏㄠˋ`, `ㄏㄠˇ`], answer: `ㄏㄠˋ`, explain: `「好奇」、「好勝」表示喜愛或傾向，「好」讀四聲 ㄏㄠˋ。` },
+      { id: `q-15`, lesson: 2, type: `poly`, prompt: `詞語「了解」裡的「了」，正確讀音是哪一個？`, options: [`ㄌㄧㄠˇ`, `˙ㄌㄜ`], answer: `ㄌㄧㄠˇ`, explain: `「了解」、「不了」表示明白或結束，「了」讀 ㄌㄧㄠˇ；「好了」讀輕聲 ˙ㄌㄜ。` },
+      { id: `q-16`, lesson: 2, type: `poly`, prompt: `詞語「自個兒」裡的「個」，正確讀音是哪一個？`, options: [`ㄍㄜˇ`, `˙ㄍㄜ`, `ㄍㄜˋ`], answer: `ㄍㄜˇ`, explain: `「自個兒」指自己，讀 ㄍㄜˇ；「個人」讀 ㄍㄜˋ；「一個」讀 ˙ㄍㄜ。` },
+
+      // 第三課 形近字 & 多音字
+      { id: `q-17`, lesson: 3, type: `similar`, prompt: `「校園裡有一座盪秋（　）。」應該填哪一個字？`, options: [`千`, `干`], answer: `千`, explain: `「秋千」的「千」最上面是一斜撇；「干」最上面是一平橫。` },
+      { id: `q-18`, lesson: 3, type: `similar`, prompt: `「謝謝媽媽每天（　）伴我讀故事書。」應該填哪一個字？`, options: [`陪`, `倍`], answer: `陪`, explain: `「陪伴」是左耳部「陪」；「加倍」才是人部的「倍」。` },
+      { id: `q-19`, lesson: 3, type: `similar`, prompt: `「森林裡的獵（　）跑得非常快。」應該填哪一個字？`, options: [`犬`, `太`, `大`], answer: `犬`, explain: `「獵犬」的「犬」右上方有一點；「太」的點在下面；「大」沒有點。` },
+      { id: `q-20`, lesson: 3, type: `similar`, prompt: `「我們（　）天早上都會準時上學。」應該填哪一個字？`, options: [`每`, `海`], answer: `每`, explain: `「每天」的「每」沒有水部；「大海」才有「氵」水部。` },
+      { id: `q-21`, lesson: 3, type: `poly`, prompt: `詞語「暖和」裡的「和」，正確讀音是哪一個？`, options: [`˙ㄏㄨㄛ`, `ㄏㄜˊ`, `ㄏㄢˋ`], answer: `˙ㄏㄨㄛ`, explain: `「暖和」的「和」讀輕聲 ˙ㄏㄨㄛ；「和平」讀 ㄏㄜˊ；「我和你」常讀 ㄏㄢˋ。` },
+      { id: `q-22`, lesson: 3, type: `poly`, prompt: `詞語「應和」與「附和」裡的「和」，正確讀音是哪一個？`, options: [`ㄏㄜˋ`, `ㄏㄜˊ`, `ㄏㄨㄛˊ`], answer: `ㄏㄜˋ`, explain: `「應和」、「附和」表示跟著響應，「和」讀四聲 ㄏㄜˋ。` },
+      { id: `q-23`, lesson: 3, type: `poly`, prompt: `詞語「大夫（指醫生）」裡的「大」，正確讀音是哪一個？`, options: [`ㄉㄞˋ`, `ㄉㄚˋ`], answer: `ㄉㄞˋ`, explain: `指醫生的「大夫」讀 ㄉㄞˋ ˙ㄈㄨ；「大家」、「大地」讀 ㄉㄚˋ。` },
+      { id: `q-24`, lesson: 3, type: `poly`, prompt: `詞語「圖們江」裡的「們」，正確讀音是哪一個？`, options: [`ㄇㄣˊ`, `˙ㄇㄣ`], answer: `ㄇㄣˊ`, explain: `地名「圖們江」裡的「們」讀二聲 ㄇㄣˊ；「我們」讀輕聲 ˙ㄇㄣ。` },
+
+      // 第四課 形近字 & 多音字
+      { id: `q-25`, lesson: 4, type: `similar`, prompt: `「操場旁邊種了一（　）高大的榕樹。」應該填哪一個字？`, options: [`棵`, `課`], answer: `棵`, explain: `計算樹木的量詞是木部的「棵」（一棵樹）；「上課」才是言部的「課」。` },
+      { id: `q-26`, lesson: 4, type: `similar`, prompt: `「今天外面下（　），出門記得帶傘。」應該填哪一個字？`, options: [`雨`, `兩`], answer: `雨`, explain: `「下雨」的「雨」裡面有四點像雨滴；「兩個」的「兩」裡面是兩個人。` },
+      { id: `q-27`, lesson: 4, type: `similar`, prompt: `「大家排隊依序進（　）圖書館。」應該填哪一個字？`, options: [`入`, `人`], answer: `入`, explain: `「進入」的「入」是捺高撇低；「人類」的「人」是撇高捺低。` },
+      { id: `q-28`, lesson: 4, type: `similar`, prompt: `「請幫我找一下自己的座（　）子。」應該填哪一個字？`, options: [`位`, `拉`], answer: `位`, explain: `「位子」是人部的「位」；「拉手」才是手部的「拉」。` },
+      { id: `q-29`, lesson: 4, type: `poly`, prompt: `詞語「父子」與「親子」裡的「子」，正確讀音是哪一個？`, options: [`ㄗˇ`, `˙ㄗ`], answer: `ㄗˇ`, explain: `「父子」、「親子」的「子」指兒女，讀三聲 ㄗˇ；「桌子」讀輕聲 ˙ㄗ。` },
+      { id: `q-30`, lesson: 4, type: `poly`, prompt: `詞語「看門」與「看家」裡的「看」，正確讀音是哪一個？`, options: [`ㄎㄢ`, `ㄎㄢˋ`], answer: `ㄎㄢ`, explain: `「看門」、「看家」表示守護照料，「看」讀一聲 ㄎㄢ；「看見」讀四聲 ㄎㄢˋ。` },
+
+      // 第五課 形近字 & 多音字
+      { id: `q-31`, lesson: 5, type: `similar`, prompt: `「哥哥報名參加學校的跑步（　）賽。」應該填哪一個字？`, options: [`比`, `北`], answer: `比`, explain: `「比賽」是「比」（ㄅㄧˇ）；「北方」才是「北」（ㄅㄟˇ）。` },
+      { id: `q-32`, lesson: 5, type: `similar`, prompt: `「放學後，我跟（　）學說再見就回家。」應該填哪一個字？`, options: [`同`, `回`], answer: `同`, explain: `「同學」的「同」下方是開口的；「回家」的「回」是四面封口的。` },
+      { id: `q-33`, lesson: 5, type: `similar`, prompt: `「這個故事裡的國（　）非常親切。」應該填哪一個字？`, options: [`王`, `主`], answer: `王`, explain: `「國王」的「王」頭頂沒有點；「主要」的「主」頭頂多一點。` },
+      { id: `q-34`, lesson: 5, type: `poly`, prompt: `詞語「比比皆是」與「比肩」裡的「比」，正確讀音是哪一個？`, options: [`ㄅㄧˋ`, `ㄅㄧˇ`], answer: `ㄅㄧˋ`, explain: `「比肩」、「比比皆是」的「比」讀四聲 ㄅㄧˋ；「比較」讀三聲 ㄅㄧˇ。` },
+      { id: `q-35`, lesson: 5, type: `poly`, prompt: `詞語「什錦」與「什物」裡的「什」，正確讀音是哪一個？`, options: [`ㄕˊ`, `ㄕㄣˊ`], answer: `ㄕˊ`, explain: `「什錦」、「什物」的「什」讀二聲 ㄕˊ；「什麼」讀 ㄕㄣˊ。` },
+
+      // 第六課 形近字 & 多音字
+      { id: `q-36`, lesson: 6, type: `similar`, prompt: `「藍天上飄著一朵朵（　）雲。」應該填哪一個字？`, options: [`白`, `日`, `自`], answer: `白`, explain: `「白雲」的「白」上方有一撇、裡面一橫；「日」無撇；「自」裡面兩橫。` },
+      { id: `q-37`, lesson: 6, type: `similar`, prompt: `「我要學習（　）己整理書包。」應該填哪一個字？`, options: [`自`, `白`, `日`], answer: `自`, explain: `「自己」的「自」裡面有兩橫，讀 ㄗˋ。` },
+      { id: `q-38`, lesson: 6, type: `similar`, prompt: `「弟弟每天都會跟遠方的奶奶通電（　）。」應該填哪一個字？`, options: [`話`, `說`], answer: `話`, explain: `「電話」是「言」旁加「舌」的「話」；「說話」才是「說」。` },
+      { id: `q-39`, lesson: 6, type: `poly`, prompt: `詞語「長頸鹿」裡的「長」，正確讀音是哪一個？`, options: [`ㄔㄤˊ`, `ㄓㄤˇ`], answer: `ㄔㄤˊ`, explain: `「長頸鹿」的脖子很長，讀 ㄔㄤˊ；「長大」、「生長」讀 ㄓㄤˇ。` },
+      { id: `q-40`, lesson: 6, type: `poly`, prompt: `詞語「遊說」裡的「說」，正確讀音是哪一個？`, options: [`ㄕㄨㄟˋ`, `ㄕㄨㄛ`], answer: `ㄕㄨㄟˋ`, explain: `「遊說」是用言語勸說他人聽從，讀 ㄕㄨㄟˋ；「說話」、「說法」讀 ㄕㄨㄛ。` },
+      { id: `q-41`, lesson: 6, type: `poly`, prompt: `詞語「僕從」與「侍從」裡的「從」，正確讀音是哪一個？`, options: [`ㄗㄨㄥˋ`, `ㄘㄨㄥˊ`, `ㄘㄨㄥ`], answer: `ㄗㄨㄥˋ`, explain: `「僕從」、「侍從」指跟隨的人，讀 ㄗㄨㄥˋ；「從前」讀 ㄘㄨㄥˊ；「從容」讀 ㄘㄨㄥ（又讀 ㄘㄨㄥˊ）。` },
+      { id: `q-42`, lesson: 6, type: `poly`, prompt: `詞語「點頭」與「車頭」裡的「頭」，正確讀音是哪一個？`, options: [`ㄊㄡˊ`, `˙ㄊㄡ`], answer: `ㄊㄡˊ`, explain: `「車頭」、「點頭」的「頭」讀二聲 ㄊㄡˊ；「舌頭」、「斧頭」讀輕聲 ˙ㄊㄡ。` }
+    ];
+
+    // App State
+    const appState = {
+      lessonFilter: `all`,
+      displayMode: `all`,
+      searchQuery: ``,
+      maskZhuyin: false,
+      masteredIds: [],
+      quizHistory: [],
+      bestScore: null,
+      activeQuiz: null
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById(`speech-status`);
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = `inline-flex`;
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.style.display = `none`;
+      }, 2800);
+    }
+
+    function speakText(text) {
+      if (!(`speechSynthesis` in window)) {
+        showToast(`目前的瀏覽器不支援語音朗讀，請跟著注音大聲唸：${text}`);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `zh-TW`;
+        utter.rate = 0.85;
+        const voices = window.speechSynthesis.getVoices();
+        const twVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes(`zh-tw`)) ||
+                        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`zh`));
+        if (twVoice) utter.voice = twVoice;
+        window.speechSynthesis.speak(utter);
+        showToast(`正在朗讀：${text}`);
+      } catch (e) {
+        showToast(`朗讀提示：${text}`);
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          masteredIds: appState.masteredIds,
+          quizHistory: appState.quizHistory.slice(-20),
+          bestScore: appState.bestScore,
+          lessonFilter: appState.lessonFilter,
+          displayMode: appState.displayMode
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in preview
+      }
+    }
+
+    function setLessonFilter(lesson) {
+      appState.lessonFilter = String(lesson);
+      const pills = document.querySelectorAll(`#lesson-pills .lesson-pill`);
+      pills.forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.lesson === appState.lessonFilter);
+      });
+      const quizSelect = document.getElementById(`quiz-lesson-select`);
+      if (quizSelect && (lesson === `all` || LESSONS.some((l) => String(l.id) === String(lesson)))) {
+        quizSelect.value = appState.lessonFilter;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function setDisplayMode(mode) {
+      appState.displayMode = mode;
+      const btns = document.querySelectorAll(`.segmented .seg-btn`);
+      btns.forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.mode === mode);
+      });
+      renderAll();
+      persistState();
+    }
+
+    function setSearchQuery(val) {
+      appState.searchQuery = val.trim();
+      renderAll();
+    }
+
+    function toggleMaskZhuyin() {
+      appState.maskZhuyin = !appState.maskZhuyin;
+      const btn = document.getElementById(`mask-zhuyin-btn`);
+      if (btn) {
+        btn.innerHTML = appState.maskZhuyin
+          ? `<i data-lucide="eye" aria-hidden="true"></i> 顯示全部注音`
+          : `<i data-lucide="eye-off" aria-hidden="true"></i> 隱藏讀音自我考考看`;
+      }
+      renderPolyGrid();
+      refreshIcons();
+    }
+
+    function revealSingleReading(el) {
+      if (!el) return;
+      el.classList.remove(`is-masked`);
+      el.textContent = el.dataset.zhuyin || ``;
+    }
+
+    function toggleMastered(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx >= 0) {
+        appState.masteredIds.splice(idx, 1);
+      } else {
+        appState.masteredIds.push(id);
+      }
+      renderKPIs();
+      renderSimilarGrid();
+      renderPolyGrid();
+      renderSummaryTable();
+      refreshIcons();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-quiet`);
+        btn.classList.add(`btn-danger-arm`);
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i> 再點一次確認清空`;
+        refreshIcons();
+        clearTimeout(btn._armTimer);
+        btn._armTimer = setTimeout(() => {
+          btn.dataset.armed = `false`;
+          btn.classList.add(`btn-quiet`);
+          btn.classList.remove(`btn-danger-arm`);
+          btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置學習紀錄`;
+          refreshIcons();
+        }, 4000);
+        return;
+      }
+      clearTimeout(btn._armTimer);
+      btn.dataset.armed = `false`;
+      btn.classList.add(`btn-quiet`);
+      btn.classList.remove(`btn-danger-arm`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置學習紀錄`;
+
+      appState.masteredIds = [];
+      appState.quizHistory = [];
+      appState.bestScore = null;
+      renderAll();
+      persistState();
+      showToast(`已清空所有學習與測驗紀錄！`);
+    }
+
+    function scrollToQuiz(evt) {
+      if (evt) evt.preventDefault();
+      const el = document.getElementById(`quiz-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function getLessonMeta(id) {
+      return LESSONS.find((l) => l.id === id) || { id, label: `第${id}課`, title: `` };
+    }
+
+    function matchesSearchSimilar(group, q) {
+      if (!q) return true;
+      const lq = q.toLowerCase();
+      return group.chars.some((c) =>
+        c.char.includes(lq) ||
+        c.zhuyin.includes(lq) ||
+        c.tip.includes(lq) ||
+        c.words.some((w) => w.includes(lq))
+      );
+    }
+
+    function matchesSearchPoly(item, q) {
+      if (!q) return true;
+      const lq = q.toLowerCase();
+      if (item.char.includes(lq)) return true;
+      return item.readings.some((r) =>
+        r.zhuyin.includes(lq) ||
+        r.meaning.includes(lq) ||
+        r.words.some((w) => w.includes(lq))
+      );
+    }
+
+    function renderKPIs() {
+      const totalItems = SIMILAR_GROUPS.length + POLY_GROUPS.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = totalItems > 0 ? Math.round((masteredCount / totalItems) * 100) : 0;
+
+      const kpiMastered = document.getElementById(`kpi-mastered`);
+      if (kpiMastered) kpiMastered.innerHTML = `<em>${masteredCount}</em> / ${totalItems} 組`;
+
+      const bar = document.getElementById(`kpi-progress-bar`);
+      if (bar) bar.style.width = `${pct}%`;
+
+      const cap = document.getElementById(`kpi-mastered-caption`);
+      if (cap) {
+        cap.textContent = masteredCount === totalItems
+          ? `太厲害了！第 1～6 課全部 41 組都已標記學會！`
+          : `已完成 ${pct}%，點選卡片上的「標記已學會」來累積你的貼紙紀錄`;
+      }
+
+      const bestEl = document.getElementById(`kpi-best-score`);
+      const scoreBar = document.getElementById(`kpi-score-bar`);
+      const quizCap = document.getElementById(`kpi-quiz-caption`);
+
+      if (appState.bestScore !== null && typeof appState.bestScore === `number`) {
+        if (bestEl) bestEl.innerHTML = `<em>${appState.bestScore}%</em>`;
+        if (scoreBar) scoreBar.style.width = `${appState.bestScore}%`;
+        if (quizCap) quizCap.textContent = `累計完成 ${appState.quizHistory.length} 次隨堂小測驗`;
+      } else {
+        if (bestEl) bestEl.textContent = `尚未測驗`;
+        if (scoreBar) scoreBar.style.width = `0%`;
+        if (quizCap) quizCap.textContent = `完成下方隨堂測驗後會自動記錄最高分`;
+      }
+    }
+
+    function renderSimilarGrid() {
+      const section = document.getElementById(`similar-section`);
+      const grid = document.getElementById(`similar-grid`);
+      const badge = document.getElementById(`similar-count-badge`);
+      if (!section || !grid) return;
+
+      if (appState.displayMode === `poly`) {
+        section.style.display = `none`;
+        return;
+      }
+      section.style.display = `flex`;
+
+      const items = SIMILAR_GROUPS.filter((g) => {
+        const lessonOk = appState.lessonFilter === `all` || String(g.lesson) === appState.lessonFilter;
+        return lessonOk && matchesSearchSimilar(g, appState.searchQuery);
+      });
+
+      if (badge) badge.textContent = `顯示 ${items.length} 組`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p class="section-desc">找不到符合「${escapeHtml(appState.searchQuery)}」的形近字組。</p>
+            <button type="button" class="btn btn-soft btn-sm" onclick="clearFilters()">顯示全部課程</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((g) => {
+        const meta = getLessonMeta(g.lesson);
+        const done = appState.masteredIds.includes(g.id);
+        const charCards = g.chars.map((c) => {
+          const speakPhrase = `${c.char}，${c.words.join(`、`)}`;
+          const wordHtml = c.words.map((w) => `<span class="word-chip">${w}</span>`).join(``);
+          return `
+            <div class="char-tile">
+              <div class="tianzi-box" aria-label="國字 ${c.char}">
+                <span class="big-char">${c.char}</span>
+              </div>
+              <span class="zhuyin-pill">${c.zhuyin}</span>
+              <p class="tip-text">${c.tip}</p>
+              <div class="word-chips">${wordHtml}</div>
+              <button type="button" class="speak-btn" onclick="speakText('${speakPhrase}')" aria-label="朗讀 ${c.char}">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                唸唸看
+              </button>
+            </div>`;
+        }).join(``);
+
+        return `
+          <div class="card-wrapper">
+            <article class="study-card ${done ? `is-mastered` : ``}">
+              <div class="card-top">
+                <div class="badge-row">
+                  <span class="badge-lesson">${meta.label}・${meta.title}</span>
+                  <span class="badge-tag">${g.groupName}</span>
+                </div>
+                <button type="button" class="mastery-btn ${done ? `is-done` : ``}" onclick="toggleMastered('${g.id}')">
+                  <i data-lucide="${done ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+                  ${done ? `已學會` : `標記已學會`}
+                </button>
+              </div>
+              <div class="char-compare-grid">
+                ${charCards}
+              </div>
+            </article>
+          </div>`;
+      }).join(``);
+    }
+
+    function renderPolyGrid() {
+      const section = document.getElementById(`poly-section`);
+      const grid = document.getElementById(`poly-grid`);
+      if (!section || !grid) return;
+
+      if (appState.displayMode === `similar`) {
+        section.style.display = `none`;
+        return;
+      }
+      section.style.display = `flex`;
+
+      const items = POLY_GROUPS.filter((p) => {
+        const lessonOk = appState.lessonFilter === `all` || String(p.lesson) === appState.lessonFilter;
+        return lessonOk && matchesSearchPoly(p, appState.searchQuery);
+      });
+
+      if (items.length === 0) {
+        const isL1 = appState.lessonFilter === `1` && !appState.searchQuery;
+        grid.innerHTML = isL1
+          ? `
+            <div class="empty-state">
+              <p class="section-desc"><strong>第一課《拍拍手》</strong>在字音字形整理表中沒有多音字單元，請先專注練習上方的 4 組形近字！</p>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setLessonFilter('2')">前往第二課看多音字</button>
+            </div>`
+          : `
+            <div class="empty-state">
+              <p class="section-desc">找不到符合「${escapeHtml(appState.searchQuery)}」的多音字。</p>
+              <button type="button" class="btn btn-soft btn-sm" onclick="clearFilters()">顯示全部課程</button>
+            </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((p) => {
+        const meta = getLessonMeta(p.lesson);
+        const done = appState.masteredIds.includes(p.id);
+        const rows = p.readings.map((r) => {
+          const speakPhrase = r.words.join(`、`);
+          return `
+            <div class="poly-row">
+              <div class="poly-reading-group">
+                <button type="button"
+                  class="poly-zhuyin ${appState.maskZhuyin ? `is-masked` : ``}"
+                  data-zhuyin="${r.zhuyin}"
+                  onclick="revealSingleReading(this)"
+                  style="border:none; cursor:pointer;"
+                  aria-label="注音 ${r.zhuyin}">
+                  ${appState.maskZhuyin ? `點我看讀音` : r.zhuyin}
+                </button>
+                <div>
+                  <div class="poly-words">${r.words.join(`、`)}</div>
+                  <div class="poly-meaning">${r.meaning}</div>
+                </div>
+              </div>
+              <button type="button" class="speak-btn" onclick="speakText('${speakPhrase}')" aria-label="朗讀 ${speakPhrase}">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                唸唸看
+              </button>
+            </div>`;
+        }).join(``);
+
+        return `
+          <div class="card-wrapper">
+            <article class="study-card ${done ? `is-mastered` : ``}">
+              <div class="card-top">
+                <div class="badge-row">
+                  <span class="badge-lesson">${meta.label}・${meta.title}</span>
+                  <span class="badge-tag">多音字「${p.char}」（${p.readings.length} 個讀音）</span>
+                </div>
+                <button type="button" class="mastery-btn ${done ? `is-done` : ``}" onclick="toggleMastered('${p.id}')">
+                  <i data-lucide="${done ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+                  ${done ? `已學會` : `標記已學會`}
+                </button>
+              </div>
+              <div style="display:flex; align-items:center; gap: var(--space-md);">
+                <div class="tianzi-box" aria-label="多音字 ${p.char}">
+                  <span class="big-char">${p.char}</span>
+                </div>
+                <p class="tip-text" style="margin:0; text-align:left;">「${p.char}」在不同詞語裡共有 <strong>${p.readings.length} 種讀音</strong>，點選右方喇叭可聽詞語示範。</p>
+              </div>
+              <div class="poly-list">
+                ${rows}
+              </div>
+            </article>
+          </div>`;
+      }).join(``);
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById(`lesson-summary-tbody`);
+      if (!tbody) return;
+
+      tbody.innerHTML = LESSONS.map((l) => {
+        const sList = SIMILAR_GROUPS.filter((g) => g.lesson === l.id);
+        const pList = POLY_GROUPS.filter((p) => p.lesson === l.id);
+        const total = sList.length + pList.length;
+        const doneCount = [...sList, ...pList].filter((item) => appState.masteredIds.includes(item.id)).length;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        return `
+          <tr>
+            <td><strong>${l.label}：《${l.title}》</strong></td>
+            <td>${sList.length} 組</td>
+            <td>${pList.length} 個</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                <div class="progress-track" style="max-width:120px;">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+                <span>${doneCount} / ${total} (${pct}%)</span>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-soft btn-sm" onclick="jumpToLesson('${l.id}')">
+                查看本課
+              </button>
+            </td>
+          </tr>`;
+      }).join(``);
+    }
+
+    function jumpToLesson(lessonId) {
+      setLessonFilter(lessonId);
+      const sec = document.getElementById(`similar-section`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function clearFilters() {
+      appState.searchQuery = ``;
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = ``;
+      setDisplayMode(`all`);
+      setLessonFilter(`all`);
+    }
+
+    // Quiz Engine
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuiz(customQuestions) {
+      const lessonEl = document.getElementById(`quiz-lesson-select`);
+      const typeEl = document.getElementById(`quiz-type-select`);
+      const countEl = document.getElementById(`quiz-count-select`);
+
+      const lessonVal = lessonEl ? lessonEl.value : `all`;
+      const typeVal = typeEl ? typeEl.value : `mixed`;
+      const countVal = countEl ? parseInt(countEl.value, 10) : 10;
+
+      let pool = customQuestions;
+      if (!pool) {
+        pool = QUESTION_BANK.filter((q) => {
+          const lOk = lessonVal === `all` || String(q.lesson) === lessonVal;
+          const tOk = typeVal === `mixed` || q.type === typeVal;
+          return lOk && tOk;
+        });
+        if (pool.length === 0) {
+          const stage = document.getElementById(`quiz-stage`);
+          if (stage) {
+            stage.style.display = `flex`;
+            stage.innerHTML = `
+              <div class="empty-state">
+                <p class="section-desc"><strong>第一課《拍拍手》</strong>沒有多音字題目，請改選「綜合出題」或「形近字選字填空」！</p>
+              </div>`;
+          }
+          return;
+        }
+        pool = shuffleArray(pool).slice(0, Math.min(countVal, pool.length));
+      }
+
+      appState.activeQuiz = {
+        questions: pool.map((q) => ({ ...q, shuffledOptions: shuffleArray(q.options) })),
+        index: 0,
+        score: 0,
+        answered: false,
+        selectedOption: null,
+        wrongList: []
+      };
+      renderQuizStage();
+    }
+
+    function answerQuizOption(opt) {
+      const quiz = appState.activeQuiz;
+      if (!quiz || quiz.answered) return;
+
+      const currentQ = quiz.questions[quiz.index];
+      quiz.answered = true;
+      quiz.selectedOption = opt;
+
+      if (opt === currentQ.answer) {
+        quiz.score += 1;
+      } else {
+        quiz.wrongList.push(currentQ);
+      }
+
+      if (quiz.index === quiz.questions.length - 1) {
+        const pct = Math.round((quiz.score / quiz.questions.length) * 100);
+        appState.quizHistory.push({
+          date: new Date().toLocaleDateString(`zh-TW`),
+          score: pct,
+          correct: quiz.score,
+          total: quiz.questions.length
+        });
+        if (appState.bestScore === null || pct > appState.bestScore) {
+          appState.bestScore = pct;
+        }
+        renderKPIs();
+        persistState();
+      }
+      renderQuizStage();
+    }
+
+    function nextQuizQuestion() {
+      const quiz = appState.activeQuiz;
+      if (!quiz) return;
+      quiz.index += 1;
+      quiz.answered = false;
+      quiz.selectedOption = null;
+      renderQuizStage();
+    }
+
+    function retryWrongQuestions() {
+      const quiz = appState.activeQuiz;
+      if (!quiz || quiz.wrongList.length === 0) return;
+      startQuiz(quiz.wrongList);
+    }
+
+    function renderQuizStage() {
+      const stage = document.getElementById(`quiz-stage`);
+      const quiz = appState.activeQuiz;
+      if (!stage || !quiz) return;
+
+      stage.style.display = `flex`;
+
+      if (quiz.index >= quiz.questions.length) {
+        const total = quiz.questions.length;
+        const pct = Math.round((quiz.score / total) * 100);
+        const badgeText = pct === 100 ? `太棒了！滿分小達人！` : pct >= 80 ? `表現很優秀，繼續加油！` : `多練習幾次一定會更熟練！`;
+        const wrongReview = quiz.wrongList.length > 0
+          ? `
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm); text-align:left; width:100%;">
+              <strong>需要再複習的題目（${quiz.wrongList.length} 題）：</strong>
+              ${quiz.wrongList.map((w) => `
+                <div class="poly-row">
+                  <span>${w.prompt} → 正解：<strong>${w.answer}</strong>（${w.explain}）</span>
+                </div>`).join(``)}
+            </div>`
+          : `<p class="section-desc">本次測驗全部答對，沒有錯題！</p>`;
+
+        stage.innerHTML = `
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--space-md);">
+            <span class="badge-lesson">${badgeText}</span>
+            <div class="kpi-value"><em>${pct}%</em>（答對 ${quiz.score} / ${total} 題）</div>
+            ${wrongReview}
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" onclick="startQuiz()">再測一次</button>
+              ${quiz.wrongList.length > 0
+                ? `<button type="button" class="btn btn-secondary" onclick="retryWrongQuestions()">只複習錯題 (${quiz.wrongList.length})</button>`
+                : ``}
+            </div>
+          </div>`;
+        refreshIcons();
+        return;
+      }
+
+      const q = quiz.questions[quiz.index];
+      const meta = getLessonMeta(q.lesson);
+      const pctBar = Math.round(((quiz.index + (quiz.answered ? 1 : 0)) / quiz.questions.length) * 100);
+
+      const optionsHtml = q.shuffledOptions.map((opt) => {
+        let cls = `quiz-option-btn`;
+        if (quiz.answered) {
+          if (opt === q.answer) cls += ` is-correct`;
+          else if (opt === quiz.selectedOption) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${quiz.answered ? `disabled` : ``} onclick="answerQuizOption('${opt}')">
+            ${opt}
+          </button>`;
+      }).join(``);
+
+      const feedbackHtml = quiz.answered
+        ? `
+          <div class="quiz-feedback ${quiz.selectedOption === q.answer ? `is-positive` : `is-error`}">
+            <div style="display:flex; align-items:center; gap:var(--space-sm);">
+              <i data-lucide="${quiz.selectedOption === q.answer ? `check-circle-2` : `x-circle`}" aria-hidden="true"></i>
+              <span>${quiz.selectedOption === q.answer ? `答對了！` : `再想一想，正確答案是「${q.answer}」。`}${q.explain}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">
+              ${quiz.index === quiz.questions.length - 1 ? `查看總成績` : `下一題`}
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>`
+        : ``;
+
+      stage.innerHTML = `
+        <div class="quiz-meta">
+          <div class="badge-row">
+            <span class="badge-lesson">${meta.label}・${meta.title}</span>
+            <span class="badge-tag">${q.type === `similar` ? `形近字選字` : `多音字選音`}</span>
+          </div>
+          <span>第 ${quiz.index + 1} / ${quiz.questions.length} 題｜目前答對 ${quiz.score} 題</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" style="width:${pctBar}%;"></div>
+        </div>
+        <div class="quiz-prompt-row">
+          <h3 class="quiz-question">${q.prompt}</h3>
+          <button type="button" class="speak-btn" onclick="speakText('${q.prompt.replace(/[（）「」]/g, ``)}')" aria-label="唸題目">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            聽題目
+          </button>
+        </div>
+        <div class="quiz-options">
+          ${optionsHtml}
+        </div>
+        ${feedbackHtml}`;
+
+      refreshIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderSimilarGrid();
+      renderPolyGrid();
+      renderSummaryTable();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.quizHistory)) appState.quizHistory = saved.quizHistory;
+            if (typeof saved.bestScore === `number`) appState.bestScore = saved.bestScore;
+            if (typeof saved.lessonFilter === `string`) appState.lessonFilter = saved.lessonFilter;
+            if (typeof saved.displayMode === `string`) appState.displayMode = saved.displayMode;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean empty state
+      }
+
+      // Sync UI buttons with restored filter/mode
+      document.querySelectorAll(`#lesson-pills .lesson-pill`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.lesson === appState.lessonFilter);
+      });
+      document.querySelectorAll(`.segmented .seg-btn`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.mode === appState.displayMode);
+      });
+      const quizSelect = document.getElementById(`quiz-lesson-select`);
+      if (quizSelect && appState.lessonFilter) {
+        quizSelect.value = appState.lessonFilter;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
